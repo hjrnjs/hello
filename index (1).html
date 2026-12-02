@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e31837">
+  <meta name="description" content="가톨릭대학교 회계학과 출신 원가관리회계 직무 포트폴리오">
+  <title>원가관리회계 포트폴리오 | CJ제일제당 지원</title>
+  <style>
+    :root {
+      --cj-red: #e31837;
+      --cj-red-dark: #b90f2b;
+      --cj-red-soft: #fff0f2;
+      --ink: #25242a;
+      --muted: #6f7078;
+      --line: #ececf0;
+      --paper: #ffffff;
+      --canvas: #f7f7f9;
+      --navy: #242c43;
+      --shadow: 0 18px 48px rgba(31, 31, 45, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--canvas);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      line-height: 1.7; word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(230,230,235,.85);
+    }
+    .nav-wrap {
+      width: min(1160px, calc(100% - 40px)); height: 72px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px;
+      color: white; background: var(--cj-red); font-size: 17px; box-shadow: 0 7px 16px rgba(227,24,55,.23);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; line-height: 1.2; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 13px; font-weight: 750; color: #555660; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cj-red); }
+    .nav-cta {
+      border: 0; border-radius: 999px; background: var(--cj-red); color: white;
+      padding: 10px 17px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 11px; padding: 8px 11px; cursor: pointer; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .hero { padding: 76px 0 68px; background: linear-gradient(135deg,#fff 0%,#fff 56%,#fff3f4 100%); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 52px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--cj-red); font-size: 12px; font-weight: 900; letter-spacing: .13em; }
+    .eyebrow:before { content: ""; width: 23px; height: 2px; background: var(--cj-red); }
+    h1 { margin: 18px 0 18px; font-size: clamp(38px,5vw,62px); line-height: 1.15; letter-spacing: -.065em; }
+    h1 em { color: var(--cj-red); font-style: normal; }
+    .hero-lead { max-width: 550px; color: #62636d; font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; border-radius: 999px; padding: 13px 20px; font-size: 13px; font-weight: 850; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { color: white; background: var(--cj-red); box-shadow: 0 10px 22px rgba(227,24,55,.2); }
+    .btn-primary:hover { background: var(--cj-red-dark); }
+    .btn-light { color: #383942; background: white; border-color: #e8e8ec; }
+    .hero-note { margin-top: 22px; color: #92929a; font-size: 11px; }
+    .scene-motion { position: relative; width: 100%; max-width: 520px; margin: 0 auto; transform-origin: center; will-change: transform; }
+    .scene-card {
+      position: relative; padding: 18px; border-radius: 30px; background: rgba(255,255,255,.8);
+      border: 1px solid rgba(255,255,255,.95); box-shadow: 0 25px 70px rgba(70,44,55,.13);
+    }
+    .scene-caption { margin: 13px 5px 0; color: #777781; font-size: 11px; text-align: center; }
+    .scene-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .section { padding: 88px 0; }
+    .section-white { background: white; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section-kicker { color: var(--cj-red); font-size: 11px; font-weight: 900; letter-spacing: .15em; }
+    h2 { margin: 7px 0 0; font-size: clamp(27px,3.4vw,39px); letter-spacing: -.05em; line-height: 1.25; }
+    .section-desc { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; }
+    .profile-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; }
+    .panel { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 8px 26px rgba(30,30,40,.035); }
+    .profile-card { background: var(--navy); color: white; position: relative; overflow: hidden; }
+    .profile-card:after { content: "CJ"; position: absolute; right: -7px; bottom: -54px; font-size: 150px; font-weight: 950; color: rgba(255,255,255,.045); letter-spacing: -.1em; }
+    .profile-label { color: #ffb7c2; font-size: 11px; font-weight: 850; letter-spacing: .13em; }
+    .profile-name { font-size: 29px; font-weight: 900; margin: 12px 0 4px; letter-spacing: -.04em; }
+    .profile-major { color: #d7d9e1; font-size: 13px; }
+    .profile-rule { height: 1px; background: rgba(255,255,255,.16); margin: 23px 0; }
+    .profile-contact { display: grid; gap: 11px; color: #e3e4e9; font-size: 12px; }
+    .profile-contact span { color: #aeb3c3; display: inline-block; width: 66px; }
+    .intro-title { font-size: 19px; font-weight: 900; margin: 0 0 12px; letter-spacing: -.03em; }
+    .intro-copy { color: #64656f; font-size: 14px; margin: 0; }
+    .keyword-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip { background: var(--cj-red-soft); color: var(--cj-red-dark); border-radius: 999px; padding: 7px 11px; font-size: 11px; font-weight: 800; }
+    .strength-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .strength { padding: 23px; background: white; border: 1px solid var(--line); border-radius: 18px; }
+    .strength-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: var(--cj-red); background: var(--cj-red-soft); font-weight: 900; font-size: 17px; }
+    .strength h3 { margin: 15px 0 7px; font-size: 16px; }
+    .strength p { margin: 0; color: var(--muted); font-size: 12px; }
+    .activity-list { display: grid; gap: 16px; }
+    .activity-card { display: grid; grid-template-columns: 72px 1fr auto; gap: 20px; align-items: start; padding: 25px; background: white; border: 1px solid var(--line); border-radius: 19px; }
+    .activity-no { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: var(--cj-red-soft); color: var(--cj-red); font-size: 17px; font-weight: 950; }
+    .activity-card h3 { margin: 0 0 5px; font-size: 17px; letter-spacing: -.03em; }
+    .activity-meta { color: var(--cj-red); font-size: 10px; font-weight: 900; letter-spacing: .08em; }
+    .activity-card p { margin: 10px 0 0; color: #696a74; font-size: 12px; }
+    .detail-btn { white-space: nowrap; border: 1px solid #e7e7eb; background: white; color: #44454e; border-radius: 999px; padding: 9px 13px; font-size: 11px; font-weight: 850; cursor: pointer; }
+    .detail-btn:hover { border-color: var(--cj-red); color: var(--cj-red); }
+    .project-box { background: linear-gradient(130deg,#292f45,#3b425c); color: white; border-radius: 24px; padding: 34px; display: grid; grid-template-columns: 1fr .9fr; gap: 25px; align-items: center; }
+    .project-box .section-kicker { color: #ff9eae; }
+    .project-box h3 { margin: 8px 0 12px; font-size: 25px; letter-spacing: -.04em; }
+    .project-box p { margin: 0; color: #d0d2dc; font-size: 13px; }
+    .project-points { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .project-point { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.07); border-radius: 13px; padding: 13px; color: #f4f4f7; font-size: 11px; }
+    .project-point b { display: block; color: #ffb5c0; font-size: 16px; margin-bottom: 2px; }
+    .learning-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .learning-card { background: white; border: 1px solid var(--line); border-radius: 19px; padding: 25px; }
+    .learning-card h3 { margin: 0 0 10px; font-size: 16px; }
+    .learning-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .status { display: inline-block; margin-top: 14px; border-radius: 999px; background: #fff5e8; color: #9b5c12; padding: 6px 10px; font-size: 10px; font-weight: 900; }
+    .career { background: var(--cj-red); color: white; border-radius: 26px; padding: 42px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; }
+    .career h2 { margin: 8px 0 12px; }
+    .career p { margin: 0; max-width: 690px; color: rgba(255,255,255,.86); font-size: 13px; }
+    .career .btn { background: white; color: var(--cj-red); }
+    footer { padding: 30px 0; background: #202331; color: #c4c5cd; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 11px; }
+    .footer-inner strong { color: white; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 200; padding: 20px; background: rgba(22,23,30,.55); align-items: center; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(620px,100%); max-height: min(82vh,760px); overflow: auto; background: white; border-radius: 22px; padding: 30px; box-shadow: 0 30px 90px rgba(0,0,0,.25); }
+    .modal-top { display: flex; justify-content: space-between; align-items: start; gap: 15px; }
+    .modal h3 { margin: 5px 0 12px; font-size: 23px; }
+    .modal p, .modal li { color: #62636d; font-size: 13px; }
+    .modal ul { padding-left: 20px; }
+    .modal-close { border: 0; background: #f2f2f4; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 19px; }
+    .motion-control { position: fixed; right: 18px; bottom: 18px; z-index: 120; border: 1px solid #e5e5e9; border-radius: 999px; padding: 10px 14px; background: rgba(255,255,255,.94); box-shadow: 0 8px 25px rgba(0,0,0,.1); color: #4c4d56; font-size: 11px; font-weight: 850; cursor: pointer; }
+    :focus-visible { outline: 3px solid rgba(227,24,55,.35); outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .nav-wrap { height: 64px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 15px 22px 20px;
+        background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 0; border-bottom: 1px solid #f1f1f3; }
+      .hero { padding: 53px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-copy { text-align: center; }
+      .hero-lead { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-note { text-align: center; }
+      .scene-motion { max-width: 460px; }
+      .section { padding: 65px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 12px; }
+      .profile-grid, .project-box { grid-template-columns: 1fr; }
+      .strength-grid { grid-template-columns: 1fr; }
+      .activity-card { grid-template-columns: 54px 1fr; gap: 13px; }
+      .activity-card .detail-btn { grid-column: 2; justify-self: start; }
+      .learning-grid { grid-template-columns: 1fr; }
+      .career { grid-template-columns: 1fr; padding: 30px; }
+      .career .btn { justify-self: start; }
+      .footer-inner { flex-direction: column; align-items: start; }
+    }
+    @media (max-width: 480px) {
+      .container, .nav-wrap { width: min(100% - 30px,1160px); }
+      h1 { font-size: 39px; }
+      .hero-lead { font-size: 14px; }
+      .scene-card { padding: 10px; border-radius: 22px; }
+      .panel { padding: 22px; }
+      .activity-card { padding: 18px; }
+      .project-box { padding: 25px; }
+      .project-points { grid-template-columns: 1fr 1fr; }
+      .motion-control { right: 10px; bottom: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="처음으로">
+        <span class="brand-mark">C</span>
+        <span>CAREER PORTFOLIO<small>ACCOUNTING · COST MANAGEMENT</small></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#competency">핵심역량</a>
+        <a href="#experience">활동경험</a>
+        <a href="#project">프로젝트</a>
+        <a href="#growth">성장계획</a>
+        <a href="#contact">연락처</a>
+      </nav>
+      <a class="nav-cta" href="#contact">CONTACT</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">메뉴 ☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">COST & MANAGEMENT ACCOUNTING</div>
+          <h1>숫자를 분석하고<br><em>가치를 만드는</em><br>회계 인재</h1>
+          <p class="hero-lead">
+            가톨릭대학교 회계학과에서 쌓은 회계 지식과 산업분석, SAP ERP 실습 경험을 바탕으로
+            정확한 원가정보와 분석적 사고로 기업의 합리적인 의사결정을 지원하고자 합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">활동 경험 살펴보기 <span>↗</span></a>
+            <a class="btn btn-light" href="#contact">연락처 보기</a>
+          </div>
+          <p class="hero-note">지원 분야 · 원가관리회계 / 관리회계 / 원가분석</p>
+        </div>
+
+        <div class="scene-motion" id="accountingScene" aria-label="회계 업무를 표현한 일러스트">
+          <div class="scene-card">
+            <svg class="scene-svg" viewBox="0 0 520 410" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
+              <title id="sceneTitle">회계 데이터 분석 작업실</title>
+              <desc id="sceneDesc">회계 담당자 캐릭터가 모니터의 재무제표와 그래프를 살펴보고 계산기와 보고서를 활용하는 모습입니다.</desc>
+              <defs>
+                <linearGradient id="deskGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7f8"/><stop offset="1" stop-color="#f3e8eb"/></linearGradient>
+                <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#343c57"/><stop offset="1" stop-color="#20283f"/></linearGradient>
+                <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fa526a"/><stop offset="1" stop-color="#c8102e"/></linearGradient>
+                <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#5b3440" flood-opacity=".14"/></filter>
+              </defs>
+              <ellipse cx="262" cy="365" rx="218" ry="24" fill="#d9c9cd" opacity=".38"/>
+              <rect x="42" y="42" width="436" height="300" rx="28" fill="url(#deskGrad)"/>
+              <circle cx="435" cy="88" r="29" fill="#ffe1e5"/>
+              <circle cx="435" cy="88" r="13" fill="#f4a0ad"/>
+              <!-- floating report -->
+              <g filter="url(#softShadow)" transform="rotate(-7 105 157)">
+                <rect x="58" y="108" width="105" height="137" rx="10" fill="#fff" stroke="#eee2e5"/>
+                <rect x="72" y="124" width="52" height="6" rx="3" fill="#e31837"/>
+                <rect x="72" y="140" width="76" height="4" rx="2" fill="#d9dbe2"/>
+                <rect x="72" y="151" width="65" height="4" rx="2" fill="#e7e8ed"/>
+                <rect x="72" y="171" width="17" height="48" rx="3" fill="#f7a8b4"/>
+                <rect x="95" y="188" width="17" height="31" rx="3" fill="#e31837"/>
+                <rect x="118" y="178" width="17" height="41" rx="3" fill="#f4c4cb"/>
+              </g>
+              <!-- monitor -->
+              <g filter="url(#softShadow)">
+                <rect x="177" y="72" width="235" height="164" rx="13" fill="#242b42"/>
+                <rect x="187" y="82" width="215" height="144" rx="7" fill="url(#screenGrad)"/>
+                <rect x="201" y="96" width="87" height="8" rx="4" fill="#ff7185"/>
+                <rect x="201" y="114" width="188" height="1.5" fill="#65708d"/>
+                <rect x="201" y="126" width="78" height="5" rx="2.5" fill="#aeb8d0"/>
+                <rect x="201" y="138" width="52" height="5" rx="2.5" fill="#7d89a5"/>
+                <rect x="201" y="158" width="8" height="48" rx="3" fill="#f06b7e"/>
+                <rect x="216" y="174" width="8" height="32" rx="3" fill="#f5a3ae"/>
+                <rect x="231" y="164" width="8" height="42" rx="3" fill="#e31837"/>
+                <rect x="246" y="148" width="8" height="58" rx="3" fill="#ff9eac"/>
+                <path d="M273 190 C291 174 305 180 320 157 S352 151 374 130" fill="none" stroke="#8bd8c5" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="374" cy="130" r="4" fill="#8bd8c5"/>
+                <rect x="273" y="197" width="105" height="4" rx="2" fill="#68748e"/>
+                <path d="M270 237 L320 237 L330 259 L260 259 Z" fill="#aab0bf"/>
+                <rect x="245" y="258" width="100" height="8" rx="4" fill="#858da1"/>
+              </g>
+              <!-- character -->
+              <g filter="url(#softShadow)">
+                <path d="M157 282 C158 240 184 220 217 220 C250 220 272 242 273 282 L273 322 L153 322 Z" fill="url(#redGrad)"/>
+                <path d="M184 234 C192 220 205 214 218 214 C232 214 244 221 251 234 L238 250 L196 250 Z" fill="#fff"/>
+                <path d="M193 173 C193 143 211 126 234 126 C259 126 273 146 270 177 L265 209 C261 230 245 244 225 241 C205 238 191 218 191 197 Z" fill="#f2c6a9"/>
+                <path d="M190 180 C181 143 202 111 239 113 C270 115 284 139 272 176 C266 158 253 149 238 149 C220 149 208 162 190 180Z" fill="#343044"/>
+                <path d="M191 184 C184 202 189 219 199 228 C184 224 176 208 178 190 C180 173 187 161 197 154Z" fill="#343044"/>
+                <circle cx="218" cy="188" r="3" fill="#45343a"/><circle cx="247" cy="188" r="3" fill="#45343a"/>
+                <path d="M225 205 Q234 212 243 204" fill="none" stroke="#bd6d70" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M209 184 Q218 179 225 183 M240 183 Q249 179 256 184" fill="none" stroke="#5c4145" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M206 244 L222 266 L239 244" fill="#fff"/>
+                <path d="M222 266 L222 318" stroke="#a80e2a" stroke-width="2" opacity=".5"/>
+                <path d="M161 278 C143 283 133 297 132 315" fill="none" stroke="#f2c6a9" stroke-width="13" stroke-linecap="round"/>
+                <path d="M267 277 C284 276 295 288 302 302" fill="none" stroke="#f2c6a9" stroke-width="13" stroke-linecap="round"/>
+              </g>
+              <!-- calculator -->
+              <g filter="url(#softShadow)" transform="rotate(5 365 310)">
+                <rect x="344" y="275" width="86" height="77" rx="11" fill="#fff" stroke="#e8e1e4"/>
+                <rect x="355" y="285" width="64" height="17" rx="4" fill="#dcebe6"/>
+                <text x="411" y="298" font-size="10" text-anchor="end" fill="#3e665b" font-weight="700">125,400</text>
+                <g fill="#e9e9ee">
+                  <rect x="355" y="310" width="13" height="10" rx="3"/><rect x="374" y="310" width="13" height="10" rx="3"/><rect x="393" y="310" width="13" height="10" rx="3"/>
+                  <rect x="355" y="326" width="13" height="10" rx="3"/><rect x="374" y="326" width="13" height="10" rx="3"/><rect x="393" y="326" width="13" height="10" rx="3"/>
+                </g>
+                <rect x="412" y="310" width="8" height="26" rx="3" fill="#e31837"/>
+              </g>
+              <!-- small decorative plant -->
+              <g transform="translate(433 250)">
+                <path d="M15 47 C-8 28 2 11 15 21 C16 4 34 4 31 24 C47 13 55 31 34 44Z" fill="#7db49b"/>
+                <path d="M7 42 L38 42 L34 68 L12 68Z" fill="#e7a6af"/>
+                <path d="M22 42 L22 19" stroke="#4f9479" stroke-width="2"/>
+              </g>
+              <rect x="66" y="300" width="64" height="9" rx="4.5" fill="#f1c4cb"/>
+              <rect x="66" y="316" width="42" height="6" rx="3" fill="#e6d5d9"/>
+            </svg>
+            <p class="scene-caption">재무제표와 분석 그래프를 확인하고, 계산 도구를 활용해 원가·재무 데이터를 검토하는 회계 업무 장면</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">01 · ABOUT ME</div><h2>회계 데이터에서<br>경영의 방향을 읽습니다.</h2></div>
+          <p class="section-desc">전공에서 배운 회계 원리와 프로젝트 경험을 연결해, 숫자에 근거한 합리적인 판단을 지원하는 인재로 성장하고 있습니다.</p>
+        </div>
+        <div class="profile-grid">
+          <div class="panel profile-card">
+            <div class="profile-label">ACCOUNTING MAJOR</div>
+            <div class="profile-name">회계학과</div>
+            <div class="profile-major">가톨릭대학교 · 회계학 전공</div>
+            <div class="profile-rule"></div>
+            <div class="profile-contact">
+              <div><span>지원 기업</span> CJ제일제당</div>
+              <div><span>지원 직무</span> 원가관리회계</div>
+              <div><span>이메일</span> hjrnjs0827@naver.com</div>
+              <div><span>연락처</span> 010-8034-1840</div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="intro-title">정확한 분석과 체계적인 관리로 신뢰받는 회계 인재</h3>
+            <p class="intro-copy">
+              회계학과 소모임 ACA에서 재무제표와 재무비율을 활용한 산업분석 및 기업 재무분석을 수행하며
+              기업의 재무 상태와 경영성과를 해석하는 경험을 쌓았습니다. 또한 SAP ERP 통합 실습을 통해
+              여러 업무 모듈이 연결되는 기업 정보관리 구조를 학습했습니다. 현재는 재경관리사를 준비하며
+              재무회계와 원가관리회계 지식을 체계적으로 다지고 있습니다.
+              이러한 경험을 바탕으로 원가정보의 정확성과 분석력을 갖춘 원가관리회계 담당자로 성장하고자 합니다.
+            </p>
+            <div class="keyword-row">
+              <span class="chip">재무제표 분석</span><span class="chip">재무비율 분석</span>
+              <span class="chip">SAP ERP</span><span class="chip">원가구조 분석</span><span class="chip">재경관리사 준비</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="competency">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">02 · CORE COMPETENCIES</div><h2>직무 핵심 역량</h2></div>
+          <p class="section-desc">학업과 실습 경험을 통해 발전시킨 역량을 원가관리회계 업무와 연결했습니다.</p>
+        </div>
+        <div class="strength-grid">
+          <article class="strength"><div class="strength-icon">01</div><h3>재무정보 분석</h3><p>재무제표와 재무비율을 바탕으로 기업의 수익성, 안정성 및 경영성과를 파악하는 분석 역량</p></article>
+          <article class="strength"><div class="strength-icon">02</div><h3>ERP 프로세스 이해</h3><p>SAP의 여러 모듈을 종합적으로 실습하며 기업 내 업무와 정보가 연계되는 구조를 이해</p></article>
+          <article class="strength"><div class="strength-icon">03</div><h3>원가관리회계 지식</h3><p>재경관리사 학습과 제조기업 원가구조 분석을 통해 원가계산 및 원가정보 활용 역량 강화</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">03 · EXPERIENCE</div><h2>주요 활동 경험</h2></div>
+          <p class="section-desc">활동별 상세보기를 눌러 수행 내용과 직무 연관성을 확인할 수 있습니다.</p>
+        </div>
+        <div class="activity-list">
+          <article class="activity-card">
+            <div class="activity-no">01</div>
+            <div><div class="activity-meta">ACA · ACCOUNTING STUDY GROUP</div><h3>회계학과 소모임 ACA – 산업분석 및 기업 재무분석</h3>
+              <p>재무제표와 재무비율을 활용해 기업의 재무 상태와 경영성과를 분석하고, 회계정보를 바탕으로 기업의 특징을 파악했습니다.</p></div>
+            <button class="detail-btn" data-detail="aca">상세보기 ↗</button>
+          </article>
+          <article class="activity-card">
+            <div class="activity-no">02</div>
+            <div><div class="activity-meta">ERP · SYSTEM PRACTICE</div><h3>SAP ERP 통합 실습</h3>
+              <p>여러 SAP 모듈을 종합적으로 실습하며 기업의 업무 프로세스와 모듈 간 데이터 연계 구조를 학습했습니다.</p></div>
+            <button class="detail-btn" data-detail="sap">상세보기 ↗</button>
+          </article>
+          <article class="activity-card">
+            <div class="activity-no">03</div>
+            <div><div class="activity-meta">COST ACCOUNTING · CASE PROJECT</div><h3>제조기업 원가구조 분석 프로젝트</h3>
+              <p>제조기업의 원가 구성과 제품 생산 과정에서 발생하는 비용을 원가관리회계 관점에서 분석하는 프로젝트를 수행했습니다.</p></div>
+            <button class="detail-btn" data-detail="cost">상세보기 ↗</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="project">
+      <div class="container">
+        <div class="project-box">
+          <div>
+            <div class="section-kicker">04 · COST STRUCTURE PROJECT</div>
+            <h3>제조기업 원가구조 분석</h3>
+            <p>제조기업의 원가 흐름과 구성 요소를 파악하고, 원가정보가 제품의 수익성과 경영 의사결정에 미치는 영향을 이해하는 데 초점을 둔 프로젝트 경험입니다.</p>
+          </div>
+          <div class="project-points">
+            <div class="project-point"><b>01</b>제조원가 구성 이해</div>
+            <div class="project-point"><b>02</b>원가 항목별 구조 파악</div>
+            <div class="project-point"><b>03</b>제품 원가와 수익성 관점</div>
+            <div class="project-point"><b>04</b>원가정보 기반 의사결정 이해</div>
+          </div>
+        </div>
+        <p style="margin:13px 4px 0;color:#85858d;font-size:11px;">※ 프로젝트의 구체적인 대상 기업, 분석 데이터 및 결과는 실제 수행 내용에 맞춰 추가·수정할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="section section-white" id="growth">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">05 · CONTINUOUS GROWTH</div><h2>전문성을 향한 학습과 성장</h2></div>
+          <p class="section-desc">전공 학습과 실무 도구에 대한 이해를 지속적으로 확장하고 있습니다.</p>
+        </div>
+        <div class="learning-grid">
+          <article class="learning-card"><h3>재경관리사 자격시험 준비</h3><p>재무회계·원가관리회계·세무회계 과목을 학습하며 기업 회계 전반의 지식과 원가관리회계의 이론적 기반을 강화하고 있습니다.</p><span class="status">진행 중 · 취득 준비</span></article>
+          <article class="learning-card"><h3>원가관리회계 직무 역량 강화</h3><p>원가계산, 원가배부, 원가분석 및 수익성 분석에 대한 이해를 심화하고, ERP와 회계정보를 연결해 해석하는 역량을 발전시키고자 합니다.</p><span class="status">지속적인 학습 목표</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="career">
+          <div>
+            <div class="section-kicker" style="color:#ffd1d8;">CAREER VISION · CJ CHEILJEDANG</div>
+            <h2>정확한 원가정보로<br>더 나은 의사결정을 지원하겠습니다.</h2>
+            <p>CJ제일제당의 원가관리회계 직무에서 회계 전공지식과 분석 경험을 바탕으로 원가정보의 신뢰성을 높이고, 효율적인 원가 관리와 경영 의사결정에 기여하는 인재로 성장하고 싶습니다.</p>
+          </div>
+          <a class="btn" href="mailto:hjrnjs0827@naver.com">이메일 보내기 ↗</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;color:#696a74;font-size:12px;">
+          <span>✉ hjrnjs0827@naver.com</span><span>☎ 010-8034-1840</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>CAREER PORTFOLIO · COST & MANAGEMENT ACCOUNTING</strong>
+      <span>가톨릭대학교 회계학과 · CJ제일제당 지원</span>
+      <span>© 2026 Personal Portfolio</span>
+    </div>
+  </footer>
+
+  <button class="motion-control" id="motionToggle" type="button" aria-pressed="false">움직임 멈추기</button>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <div><div class="section-kicker">EXPERIENCE DETAILS</div><h3 id="modalTitle">활동 상세</h3></div>
+        <button class="modal-close" id="modalClose" aria-label="상세보기 닫기">×</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // 모바일 메뉴 열기/닫기 및 메뉴 선택 시 자동 닫기
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '닫기 ×' : '메뉴 ☰';
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '메뉴 ☰';
+      });
+    });
+
+    // 활동 상세보기: 실제 수행 내용을 과장하지 않도록 현재 제공된 정보 범위에서 작성
+    const detailData = {
+      aca: {
+        title: 'ACA 산업분석 및 기업 재무분석',
+        body: `<p><strong>활동 개요</strong><br>가톨릭대학교 회계학과 소모임 ACA에서 재무제표와 재무비율을 활용해 기업의 재무 상태와 경영성과를 분석했습니다.</p>
+          <ul><li>재무제표를 통해 기업의 재무정보와 주요 항목을 파악</li><li>재무비율을 활용해 수익성 및 재무 안정성 관점에서 기업 분석</li><li>정량적 회계정보를 바탕으로 기업의 경영 현황과 특징 해석</li></ul>
+          <p><strong>직무 연관성</strong><br>기업의 재무성과를 수치에 근거해 해석한 경험은 원가 및 수익성 분석, 경영성과 모니터링 등 관리회계 업무의 기초 역량으로 연결됩니다.</p>`
+      },
+      sap: {
+        title: 'SAP ERP 통합 실습',
+        body: `<p><strong>활동 개요</strong><br>SAP ERP의 여러 모듈을 종합적으로 실습하며 기업의 업무 프로세스와 통합정보시스템의 데이터 연계 구조를 학습했습니다.</p>
+          <ul><li>ERP 시스템의 기본 구조와 모듈별 업무 흐름 학습</li><li>여러 모듈을 종합적으로 실습하며 업무 간 연결 관계 이해</li><li>기업의 각 업무 영역에서 생성되는 정보가 통합 관리되는 방식 파악</li></ul>
+          <p><strong>직무 연관성</strong><br>원가정보는 구매·생산·재고·판매 등 여러 업무 데이터와 연결됩니다. ERP 통합 구조에 대한 이해는 원가 데이터의 흐름과 관리 프로세스를 파악하는 데 도움이 됩니다.</p>`
+      },
+      cost: {
+        title: '제조기업 원가구조 분석 프로젝트',
+        body: `<p><strong>활동 개요</strong><br>제조기업을 대상으로 원가관리회계 관점에서 원가 구성과 생산 과정에서 발생하는 비용을 분석하는 프로젝트 경험을 정리했습니다.</p>
+          <ul><li>제조원가를 구성하는 재료비·노무비·제조경비의 개념 이해</li><li>제품 생산 과정과 원가 발생 구조 파악</li><li>원가정보와 제품 수익성 및 경영 의사결정의 관계 분석</li></ul>
+          <p><strong>직무 연관성</strong><br>제조원가의 구성과 흐름을 이해하는 경험은 제품 원가 산정, 원가 차이 분석, 원가 통제 업무의 기초가 됩니다.</p>
+          <p style="color:#9a6a20;font-size:11px;">※ 실제 프로젝트의 기업명, 사용 데이터, 분석 방법과 결과를 확인한 뒤 구체적인 성과로 보완하는 것을 권장합니다.</p>`
+      }
+    };
+    const modal = document.getElementById('detailModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalContent');
+    const modalClose = document.getElementById('modalClose');
+    let lastFocused = null;
+    document.querySelectorAll('[data-detail]').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = detailData[button.dataset.detail];
+        if (!item) return;
+        lastFocused = button;
+        modalTitle.textContent = item.title;
+        modalContent.innerHTML = item.body;
+        modal.classList.add('open');
+        modalClose.focus();
+      });
+    });
+    function closeModal() {
+      modal.classList.remove('open');
+      if (lastFocused) lastFocused.focus();
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    // scene-motion: 부유, 데스크톱 포인터 반응, 스크롤 반응, 접근성 제어
+    const scene = document.getElementById('accountingScene');
+    const motionToggle = document.getElementById('motionToggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
+    let userPaused = false;
+    let rafId = 0;
+    let lastFrameTime = 0;
+    let elapsed = 0;
+    let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
+    let scrollTarget = 0, currentScroll = 0;
+    let currentRotateX = 0, currentRotateY = 0;
+    const maxTilt = 4;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+    function updateMotionButton() {
+      const shouldStop = userPaused || reducedMotion.matches;
+      motionToggle.textContent = shouldStop ? '움직임 재생' : '움직임 멈추기';
+      motionToggle.setAttribute('aria-pressed', String(shouldStop));
+    }
+    function stopLoop() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      lastFrameTime = 0;
+    }
+    function resetScene() {
+      scene.style.transform = 'translate3d(0,0,0) rotateX(0deg) rotateY(0deg)';
+    }
+    function shouldAnimate() {
+      return !userPaused && !reducedMotion.matches && !document.hidden;
+    }
+    function animate(timestamp) {
+      if (!shouldAnimate()) { stopLoop(); resetScene(); return; }
+      if (!lastFrameTime) lastFrameTime = timestamp;
+      const delta = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = timestamp;
+      elapsed += delta;
+
+      // 약 7초 주기의 완만한 상하 부유(진폭 약 5px)
+      const floatY = Math.sin((elapsed / 7) * Math.PI * 2) * 5;
+      // 마우스 목표값을 부드럽게 추적. 터치 기기에서는 pointer tracking 비활성화.
+      const trackingEnabled = !coarsePointer.matches && window.innerWidth > 800;
+      const desiredX = trackingEnabled ? targetX : 0;
+      const desiredY = trackingEnabled ? targetY : 0;
+      pointerX += (desiredX - pointerX) * Math.min(1, delta * 3.2);
+      pointerY += (desiredY - pointerY) * Math.min(1, delta * 3.2);
+      currentScroll += (scrollTarget - currentScroll) * Math.min(1, delta * 5);
+      currentRotateX += ((-pointerY * maxTilt) - currentRotateX) * Math.min(1, delta * 3);
+      currentRotateY += ((pointerX * maxTilt) - currentRotateY) * Math.min(1, delta * 3);
+
+      const y = floatY + currentScroll;
+      scene.style.transform = `translate3d(${pointerX * 7}px, ${y}px, 0) rotateX(${clamp(currentRotateX,-maxTilt,maxTilt)}deg) rotateY(${clamp(currentRotateY,-maxTilt,maxTilt)}deg)`;
+      rafId = requestAnimationFrame(animate);
+    }
+    function startLoop() {
+      if (!shouldAnimate() || rafId) return;
+      rafId = requestAnimationFrame(animate);
+    }
+    if (!coarsePointer.matches) {
+      window.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || window.innerWidth <= 800) return;
+        const rect = scene.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        targetX = clamp((event.clientX - centerX) / Math.max(rect.width, 1), -1, 1);
+        targetY = clamp((event.clientY - centerY) / Math.max(rect.height, 1), -1, 1);
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; });
+    }
+    window.addEventListener('scroll', () => {
+      // 스크롤 시 장면이 위쪽으로 최대 20px 이동
+      scrollTarget = -Math.min(window.scrollY / 22, 20);
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 800 || coarsePointer.matches) { targetX = 0; targetY = 0; }
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { stopLoop(); }
+      else startLoop();
+    });
+    motionToggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      updateMotionButton();
+      if (shouldAnimate()) startLoop();
+      else { stopLoop(); resetScene(); }
+    });
+    reducedMotion.addEventListener?.('change', () => {
+      updateMotionButton();
+      if (shouldAnimate()) startLoop();
+      else { stopLoop(); resetScene(); }
+    });
+    updateMotionButton();
+    if (shouldAnimate()) startLoop();
+  </script>
+</body>
+</html>
